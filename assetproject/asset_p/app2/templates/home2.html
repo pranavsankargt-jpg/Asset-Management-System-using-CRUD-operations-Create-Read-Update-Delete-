@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        #div {
+            border: 1.5px solid;
+            color: rgba(137, 138, 138, 0.601);
+            padding: 20px 25px;
+            transition: transform 0.3s ease;
+        }
+
+        .custom-btn {
+            background-color: aqua;
+            color: rgb(0, 0, 0);
+            border-radius: 50px;
+        }
+
+        .custom-btn:hover {
+            background-color: rgb(194, 255, 250);
+            color: black;
+            transform: scale(1.1);
+            border-radius: 10px;
+            transition: 0.3s;
+            border-color: black;
+        }
+
+        .nav-link {
+            color: aqua;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .nav-link:hover {
+            transform: scale(1.1);
+            transition: 0.2s;
+        }
+
+        .custom-btn3 {
+            font-weight: bold;
+            padding-top: 1px;
+            color: rgb(236, 199, 95);
+            text-decoration: none;
+        }
+
+        .custom-btn3:hover {
+            color: rgb(236, 199, 95);
+            transform: scale(1.1);
+            transition: 0.2s;
+        }
+
+        .card {
+            background-color: rgb(137, 142, 142);
+            border-radius: 25px;
+        }
+
+        .card:hover {
+            background-color: rgb(0, 62, 62);
+            border-radius: 15px;
+            transition: 0.3s;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body style="background-color: black;">
+    {% load static %}
+
+    <!--row1-->
+
+    <div class="row">
+        <div class="col-12">
+
+            <!--navbar-->
+
+            <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: rgba(255, 255, 255, 0.129);">
+                <div class="container-fluid">
+
+                    <!-- Logo + Brand -->
+
+                    <a class="navbar-brand d-flex align-items-center fw-bold" href="#">
+                        <img src="{% static 'images/logo.jpg' %}"
+                            style="width: 60px; border-radius: 50%; margin-right: 8px;">
+                        <span
+                            style="color: rgb(67,185,228); font-size: 26px;font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;">Asset</span>
+                        <span
+                            style="color: rgb(236,199,95); font-size: 26px; margin-left: 6px;font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;">
+                            Management <i class="bi bi-graph-up-arrow"></i>
+                        </span>
+                    </a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <!-- Collapsible Menu -->
+
+                    <div class="collapse navbar-collapse" id="navbarNav">
+                        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <a class="nav-link text-info" href="#">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-info" href="#">Features</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-info" href="#">Contact</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-info" href="#" style="padding-right: 200px;">About</a>
+                            </li>
+                        </ul>
+                        <div class="d-flex gap-2">
+                            <a href="{% url 'logout' %}" class="btn custom-btn3 btn-lg">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+        <div class="row" style="background-color: rgba(88, 88, 88, 0.449);">
+            <div class="col-12">
+                <div id="carouselExampleCaptions" class="carousel">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <img src="{% static 'images/i1-copy.jpg' %}" class="d-block w-100" alt="...">
+                            <div class="carousel-caption d-md-block" style="padding-bottom: 400px;">
+                                <h1>
+                                    <center style="font-size: 70px;color: rgb(236, 199, 95);"><i
+                                            class="bi bi-buildings"></i></center>
+                                    <center
+                                        style="font-size: 35px;color:rgb(236, 199, 95);font-weight: bold;font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;">
+                                        Asset Management System</center>
+                                </h1>
+                                <p>Manage, track, and monitor your organizational assets
+                                    efficiently with a secure and modern platform.</p>
+                                <center><br>
+                                    <a href="{% url 'view' %}" class="btn custom-btn btn-lg mt-2"
+                                        style="font-size: 20px;">View assets list</a>
+                                    <a href="{% url 'addasset' %}" class="btn custom-btn btn-lg mt-2"
+                                        style="font-size: 20px;">Add</a>
+                                </center>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div><br>
+
+    <!--card-->
+
+    <section id="features" class="section-padding" style="background-color: rgba(4, 96, 104, 0.485);">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 style="color: rgb(255, 255, 255);font-weight: bold;">Our Features</h2>
+                <p style="color: rgb(197, 194, 194);">Powerful tools to manage your assets effectively</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card text-center" style="background-color: rgb(225, 225, 225);height: 100%">
+                        <i class="bi bi-list-columns" style="font-size: 35px;color: rgba(0, 91, 157, 0.845);"></i>
+                        <h5 class="mt-3">Asset Tracking</h5>
+                        <p class="text-muted">Monitor asset lifecycle, usage, and availability in real time.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card text-center" style="background-color: rgb(225, 225, 225);height: 100%">
+                        <i class="bi bi-shield-check" style="font-size: 35px;color: rgba(0, 91, 157, 0.845);"></i>
+                        <h5 class="mt-3">Secure Data</h5>
+                        <p class="text-muted">Ensure data integrity with role-based access and secure storage.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card text-center" style="background-color: rgb(225, 225, 225);height: 100%">
+                        <i class="bi bi-graph-up" style="font-size: 35px;color: rgba(0, 91, 157, 0.845);"></i>
+                        <h5 class="mt-3">Reports & Analytics</h5>
+                        <p class="text-muted">Generate insights and reports for smarter decision making.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section><br>
+</body>
+
+<body>
+    <div class="row" style="background-color: rgba(4, 96, 104, 0.485);">
+        <div class="col-12" style="color: rgb(255, 255, 255);font-size: 30px;">
+            <center style="font-weight: bold;">About Asset Management</center>
+            <p>
+                <center style="color: white;font-size: 16.5px;">Our Asset Management System helps organizations manage
+                    physical and
+                    digital assets efficiently.</center>
+                <center style="color: white;font-size: 16.5px;">From
+                    procurement to disposal, we provide complete visibility and control.</center>
+                <center style="color: white;font-size: 16.5px;">Designed with simplicity, security, and scalability in
+                    mind.</center>
+            </p>
+        </div>
+    </div><br>
+</body>
+<footer id="contact" class="pt-4 pb-3" style="background-color: rgba(82, 82, 82, 0.244);">
+    <div class="container text-center">
+        <h5 class="text-white" style="font-weight: bold;font-size: 25px;">Asset Management</h5>
+        <p class="small" style="color: rgb(187, 187, 187);">Smart solutions for managing your assets</p>
+
+        <div class="mb-3" style="font-size: 25px;">
+            <a href="#" class="text-light me-3"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-light me-3"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="text-light"><i class="bi bi-linkedin"></i></a>
+        </div>
+
+        <p class="small mb-0" style="color: rgb(187, 187, 187);"><i class="bi bi-c-circle-fill"></i> 2026 Asset
+            Management. All rights reserved.</p>
+    </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script><br>
+</html>
